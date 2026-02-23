@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet"  type="text/css" href="/user.css" />
+</head>
+<body>
+    <h2>Published Articles</h2>
+    <a href="/homepage/homepage" class="Reader">Homepage</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Author Name</th>
+                    <th>Article Name</th>
+                    <th>Entry</th>
+                    <th>Time Created</th>
+                    <th>Date Modified</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% published_articles.forEach(function(published_articles) { %>
+                    <tr>
+                        <td><%= published_articles.author_name %></td>
+                        <td><%= published_articles.article_name %></td>
+                        <td><%= published_articles.entry %></td>
+                        <td><%= published_articles.time_created %></td>
+                        <td><%= published_articles.date_modified ? published_articles.date_modified : '' %></td> 
+                        <td>
+                            <a href="/users/comments?published_articles=<%= published_articles.articles_id %>&article_name=<%= encodeURIComponent(published_articles.article_name) %>&entry=<%= encodeURIComponent(published_articles.entry) %>" class="btnEdit">Add Comments</a>
+                    </tr>
+                    <% }); %>
+                    </tbody>
+        </table>
+</body>
+</html>

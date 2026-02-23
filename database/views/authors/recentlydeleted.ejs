@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet"  type="text/css" href="/author.css" />
+</head>
+<body>
+    <h1 style="margin-left:35%;">Recently Deleted Blogs</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Author Name</th>
+                <th>Article Name</th>
+                <th>Entry</th>
+                <th>Time Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% published_articles.forEach(function(published_articles) { %>
+                <tr>
+                    <td><%= published_articles.author_name %></td>
+                    <td><%= published_articles.article_name %></td>
+                    <td><%= published_articles.entry %></td>
+                    <td><%= published_articles.time_created %></td>
+                    <td>
+                        <form action="/authors/restorearticle" method="post" class="inline-form">
+                            <input type="hidden" name="articles_id" value="<%= published_articles.articles_id %>">
+                            <input type="hidden" name="author_id" value="<%= published_articles.author_id %>">
+                            <button type="submit" class="btnDelete">Restore</button>
+                        </form> 
+                </td> 
+                </tr>
+                <% }); %>
+                </tbody>
+    </table>
+</body>
+</html>

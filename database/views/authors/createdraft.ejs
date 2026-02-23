@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <body>
+        <h1 class="draftTitle">Welcome to Draft Page</h1>
+        <p class="draftsub">Enter Draft Below</p>
+        <form action="createdraft" method="POST">
+            <textarea class="draftTitleInput" name="draft_name" placeholder="Draft Name Here" id="draftTitleInput" required></textarea>
+            <textarea class="draftSubtitle" name="entry" placeholder="Draft Entry Here" id="draftSubtitle" ></textarea>
+            <textarea class="author_id" name="author_id" placeholder="Enter Author Id" id="author_id" ></textarea>
+            <button type="submit" class="saveDraft">Save Draft</button>
+        </form>
+    </body>
+</html>

@@ -1,0 +1,1 @@
+Clean the database, recreate the database and start the application

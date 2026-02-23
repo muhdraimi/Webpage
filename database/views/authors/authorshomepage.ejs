@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<link rel="stylesheet"  type="text/css" href="/author.css" />
+    </head>
+    <body>
+        <a href="/authors/recentlydeleted?author_id=<%= author_id %>" class="Reader">Recently Deleted</a> 
+        <a href="/users/usershomepage" class="Reader">Reader</a> 
+        <h1 style = "margin-left:40%;">Author's Homepage</h1>
+        <h4 style = "margin-left:85%;">Welcome <%= username %></h4>
+        <h2>Draft Articles</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Author Name</th>
+                    <th>Draft Name</th>
+                    <th>Entry</th>
+                    <th>Time Created</th>
+                    <th>Date Modified</th>
+                    <th>Actions</th>
+                    <!-- Add more headers as per your table structure -->
+                </tr>
+            </thead>
+            <tbody>
+                <% draft_articles.forEach(function(draft_articles) { %>
+                    <tr>
+                        <td><%= draft_articles.author_name %></td>
+                        <td><%= draft_articles.draft_name %></td>
+                        <td><%= draft_articles.entry %></td>
+                        <td><%= draft_articles.time_created %></td>
+                        <td><%= draft_articles.date_modified ? draft_articles.date_modified : '' %></td>    
+                        <td>
+                        <form action="/authors/publisharticle" method="post" class="inline-form">
+                            <input type="hidden" name="draft_id" value="<%= draft_articles.draft_id %>">
+                            <input type="hidden" name="draft_name" value="<%= draft_articles.draft_name %>">
+                            <input type="hidden" name="entry" value="<%= draft_articles.entry %>">
+                            <input type="hidden" name="deleted" value="<%= draft_articles.deleted %>">
+                            <input type="hidden" name="author_id" value="<%= draft_articles.author_id %>">
+                            <input type="hidden" name="username" value="<%= username %>">
+                            <button name = "publish" type="submit" class="btnPublish">Publish</button>
+                        </form> 
+                        <a href="/authors/editarticle?draft_id=<%= draft_articles.draft_id %>&draft_name=<%= encodeURIComponent(draft_articles.draft_name) %>&entry=<%= encodeURIComponent(draft_articles.entry) %>" class="btnEdit">Edit</a>        
+                    </td>
+                    <!-- <a href="/authors/editarticle?draft_id=<%= draft_articles.draft_id %>&draft_name=<%= draft_articles.draft_name %>&entry=<%= draft_articles.entry %>" class="btnEdit">Edit</a> -->
+                    
+
+                    </tr>
+                    <% }); %>
+                    </tbody>
+        </table>
+        <a href="/authors/createdraft" class="newdraft">New Draft</a>
+
+        <h2>Published Articles</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Author Name</th>
+                    <th>Article Name</th>
+                    <th>Entry</th>
+                    <th>Time Created</th>
+                    <th>Date Published</th>
+                    <th>Actions</th>
+                    <!-- Add more headers as per your table structure -->
+                </tr>
+            </thead>
+            <tbody>
+                <% published_articles.forEach(function(published_articles) { %>
+                    <tr>
+                        <td><%= published_articles.author_name %></td>
+                        <td><%= published_articles.article_name %></td>
+                        <td><%= published_articles.entry %></td>
+                        <td><%= published_articles.time_created %></td>
+                        <td><%= published_articles.date_modified ? published_articles.date_modified : '' %></td> 
+                        <td><form action="/authors/deletearticle" method="post" class="inline-form">
+                            <input type="hidden" name="articles_id" value="<%= published_articles.articles_id %>">
+                            <input type="hidden" name="author_id" value="<%= published_articles.author_id %>">
+                            <button type="submit" class="btnDelete">Delete</button>
+                        </form> 
+                    </td>
+                    </tr>
+                    <% }); %>
+                    </tbody>
+        </table>
+    </body>
+</html>
